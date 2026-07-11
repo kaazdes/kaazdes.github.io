@@ -101,7 +101,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 52px;
   padding: 0.85rem 1.3rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
