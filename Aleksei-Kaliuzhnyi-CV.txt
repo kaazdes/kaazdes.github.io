@@ -1,0 +1,25 @@
+Aleksei Kaliuzhnyi
+Applied ML / Computer Vision Engineer
+
+Focus
+- Industrial AI
+- Ultrasonic Diagnostics
+- Vibration Analysis
+- Synthetic Data
+
+Experience
+- Brose (Prievidza) — Applied ML / CV Engineer
+- Freelance ML/AI Engineer
+
+Expertise
+- Computer Vision
+- Ultrasonic modeling and signal processing
+- FFT/STFT-based analysis
+- Industrial ML pipelines
+- Physics-based synthetic data
+
+Publications
+- DZone — Ultrasonic Diagnostics
+- DZone — Rail Defect Classification
+- DZone — Synthetic Data
+- AIE Journal — Rail Bolt-Hole Defects
