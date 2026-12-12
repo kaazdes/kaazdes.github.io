@@ -1,0 +1,18 @@
+{
+  "name": "engineering-research",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && vite preview",
+    "build": "node build.ts && vite build"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite": "^7.1.0",
+    "typescript": "^5.8.3",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0"
+  }
+}
+
