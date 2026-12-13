@@ -15,7 +15,8 @@ const cv='<a class="link" href="Aleksei-Kaliuzhnyi.pdf" download>'+icon(18)+'Dow
 const linkedin='<a class="btn primary" href="https://www.linkedin.com/in/aleksei-kaliuzhnyi-53846aa2/">Connect on LinkedIn</a>'
 const badge=w=>'<span class="badge '+(w.publication==='Published'?'published':w.publication==='In Preparation'?'prep':'')+'">'+w.publication+'</span>'
 const article=w=>'article-'+w.slug
-const row=w=>'<a class="row" data-tags="'+esc([w.title,w.p.title,w.p.series,w.abstract,w.technologies,w.publication,...w.topics].join('|'))+'" href="'+href(article(w))+'"><span>'+esc(w.title)+'<small>'+(w.publisher?w.publisher+' · '+w.date.slice(0,4):w.p.title)+'</small></span>'+badge(w)+'</a>'
+const numberLabel=w=>w.p.numbered?String(w.order).padStart(2,'0')+' \u00b7 ':''
+const row=w=>'<a class="row" data-tags="'+esc([w.title,w.p.title,w.p.series,w.abstract,w.technologies,w.publication,...w.topics].join('|'))+'" href="'+href(article(w))+'"><span>'+numberLabel(w)+esc(w.title)+'<small>'+(w.publisher?w.publisher+' · '+w.date.slice(0,4):w.p.title)+'</small></span>'+badge(w)+'</a>'
 const rows=ws=>ws.map(row).join('')
 const filter=ws=>'<div class="filter"><div class="fields"><input type="search" aria-label="Search research" placeholder="Search research…"><select aria-label="Technical topic"><option value="">All topics</option>'+topics.filter(t=>ws.some(w=>w.topics.includes(t))).map(t=>'<option>'+t+'</option>').join('')+'</select></div>'+rows(ws)+'<p class="empty" hidden>No matches. Try another keyword or topic.</p></div>'
 const nav={'index':'Home',about:'About',projects:'Engineering Projects',series:'Research Series',domains:'Technical Domains',publications:'Publications',experience:'Experience',cv:'CV',contact:'Contact'}
@@ -48,21 +49,28 @@ for(let t of topics)page('topic-'+slug(t),t,link('domains',nav.domains)+heading(
 for(let p of projects){
 const intro='<p class="lead">'+p.description+'</p><p>'+p.skills+'</p>'
 page(project(p),p.title,link('projects',nav.projects)+heading(p.title)+intro+'<h2>'+p.series+'</h2>'+link(series(p),'Explore full series')+filter(works(p)),'projects',p.description)
-page(series(p),p.series,link(project(p),p.title)+heading(p.series)+(p.id==='boyd'?'<p class="lead">From Laboratory Prototypes to Automated End-of-Line Quality Assessment</p>':'')+intro+p.chapters.map((ch,i)=>'<details open><summary>'+ch+'</summary>'+rows(works(p).filter(w=>w.chapter===i+1))+'</details>').join(''),'series',p.description)}
+page(series(p),p.series,link(project(p),p.title)+heading(p.series)+(p.id==='boyd'?'<p class="lead">From Laboratory Prototypes to Automated End-of-Line Quality Assessment</p>':'')+intro+p.chapters.map((ch,i)=>'<details open><summary>'+(p.numbered?'Chapter '+(i+1)+'. ':'')+ch+'</summary>'+rows(works(p).filter(w=>w.chapter===i+1))+'</details>').join(''),'series',p.description)}
 
 function markdown(id:string){
 let file='content/'+id+'.md'
 if(!fs.existsSync(file))return ''
 return read(file).trim().split(/\r?\n\s*\n/).map(b=>b.startsWith('## ')?'<h2>'+esc(b.slice(3).split('\n')[0])+'</h2><p>'+esc(b.slice(b.indexOf('\n')+1))+'</p>':b.startsWith('```')?'<pre><code>'+esc(b.split('\n').slice(1,-1).join('\n'))+'</code></pre>':b.startsWith('<math')?b:'<p>'+esc(b)+'</p>').join('')
 }
+const redirects=new Set<string>()
 for(let w of all){
+ for(const alias of w.aliases||[]){
+  const from='article-'+alias, to=href(article(w))
+  if(redirects.has(from)||all.some(a=>article(a)===from))throw Error('Duplicate alias '+alias)
+  redirects.add(from)
+  write(href(from),`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(w.title)}</title><link rel="canonical" href="${site}/${to}"><meta http-equiv="refresh" content="0;url=${to}"></head><body><a href="${to}">${esc(w.title)}</a></body></html>`)
+ }
 const list=works(w.p),i=list.indexOf(w)
 const related=all.filter(a=>a.p!==w.p&&a.topics.some(t=>w.topics.includes(t))).sort((a,b)=>Number(b.featured)-Number(a.featured)).slice(0,3)
 const summary=w.abstract||'This article is planned for the “'+w.p.chapters[w.chapter-1]+'” chapter. The manuscript is not yet available.'
 const media=['external','pdf','video','presentation','articleLink'].filter(k=>w[k]).map(k=>'<a class="btn" href="'+esc(w[k])+'">'+({external:'Read original publication',pdf:'PDF',video:'Watch video',presentation:'Presentation',articleLink:'Article'})[k]+'</a>').join('')
 const gallery=(w.images||[]).map(img=>'<img alt="'+esc(img.alt)+'" src="'+esc(img.src)+'">').join('')
 const plot=w.plot?'<div class="plot" data-values="'+w.plot+'"><svg viewBox="0 0 300 100"><polyline points="'+w.plot.map((n,j)=>[j*300/(w.plot.length-1),95-90*(n-Math.min(...w.plot))/(Math.max(...w.plot)-Math.min(...w.plot)||1)].join(',')).join(' ')+'"/></svg><input aria-label="Sample" type="range" min="0"><output></output></div>':''
-page(article(w),w.title,`<article>${link(series(w.p),w.p.series)}${heading(esc(w.title))}${w.subtitle?'<p>'+esc(w.subtitle)+'</p>':''}<div class="meta">${badge(w)}<span>${w.research}</span>${w.publisher?owner+' · '+w.publisher+' · '+w.date.slice(0,4):''}</div><p>${esc(summary)}</p>${w.reference?'<small>'+esc(w.reference)+'</small>':''}<div class="actions">${media}</div>${markdown(w.id)+gallery+plot}<div class="actions">${w.topics.map(t=>link('topic-'+slug(t),t,'badge')).join('')}</div><h2>In this series</h2>${i?link(article(list[i-1]),'Previous · '+list[i-1].title,'row'):''}${i+1<list.length?link(article(list[i+1]),'Next · '+list[i+1].title,'row'):''}<h2>Related research</h2>${rows(related)}</article>`,w.publisher?'publications':'series',summary,true)
+page(article(w),w.title,`<article>${link(series(w.p),w.p.series)}${w.p.numbered?'<small>Chapter '+w.chapter+' / '+esc(w.p.chapters[w.chapter-1])+' &middot; Article '+String(w.order).padStart(2,'0')+' of '+list.length+'</small>':''}${heading(esc(w.title))}${w.subtitle?'<p>'+esc(w.subtitle)+'</p>':''}<div class="meta">${badge(w)}<span>${w.research}</span>${w.publisher?owner+' · '+w.publisher+' · '+w.date.slice(0,4):''}</div><p>${esc(summary)}</p>${w.reference?'<small>'+esc(w.reference)+'</small>':''}<div class="actions">${media}</div>${markdown(w.id)+gallery+plot}<div class="actions">${w.topics.map(t=>link('topic-'+slug(t),t,'badge')).join('')}</div><h2>In this series</h2>${i?link(article(list[i-1]),'Previous · '+list[i-1].title,'row'):''}${i+1<list.length?link(article(list[i+1]),'Next · '+list[i+1].title,'row'):''}<h2>Related research</h2>${rows(related)}</article>`,w.publisher?'publications':'series',summary,true)
 }
 page('about','About',heading('About '+owner)+experience+'<h2>How I approach research</h2><p>I start with a failure that can be observed. A crop row changes identity between frames, or a feature falls outside its inspection region. I look for a mathematical description of the failure, compare approaches and define a test that can distinguish them.</p>'+link('series','Explore research series'),'about',field,true)
 page('experience','Professional Experience',heading('Professional Experience')+experience+['Perception for agricultural robotics','Industrial inspection software','Ultrasonic signal analysis','Measurement and control'].map((t,i)=>'<h2>'+t+'</h2><p>'+['I work on crop-row heatmaps, spatial prediction and the transition from synthetic training data to camera images.','My work includes stitching overlapping scans, registering parts to templates and connecting Python image analysis to C# test systems.','I investigated how mathematical models can supply training examples for classifiers of rail defects. The published studies address both bolt holes and longer rail sections.','My automation background includes LabVIEW, precision measurement, signal processing and active compensation.'][i]+'</p>'+link(project(projects[[0,1,2,4][i]]),'View project')).join(''),'experience',field,true)
@@ -72,5 +80,6 @@ for(const f of ['surface.js','style.css','ui.js'])fs.copyFileSync(f,'dist/'+f)
 if(fs.existsSync('assets'))fs.cpSync('assets','dist/assets',{recursive:true})
 write('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+site+'/'+href(r)+'</loc></url>').join('')+'</urlset>')
 if(new Set(routes).size!==routes.length)throw Error('Duplicate URL')
-for(let r of routes)for(let [,ref] of read('dist/'+href(r)).matchAll(/(?:href|src)="([^"]+)"/g))if(!ref.startsWith('https://')&&!fs.existsSync('dist/'+ref))throw Error(ref)
+write('redirects.json',JSON.stringify([...redirects].map(href)))
+for(let r of [...routes,...redirects])for(let [,ref] of read('dist/'+href(r)).matchAll(/(?:href|src)="([^"]+)"/g))if(!ref.startsWith('https://')&&!fs.existsSync('dist/'+ref))throw Error(ref)
 console.log(routes.length,'pages verified')

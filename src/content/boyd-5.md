@@ -1,8 +1,8 @@
-## Engineering problem
-Inspection regions are defined in template coordinates. A displacement between the scan and template can put the same physical feature in two different evaluation regions.
+## Why positioning matters
+Each inspection region follows a specific feature of the part. When the part shifts or rotates in its fixture, a narrow region can pick up signal from a neighboring channel. This can change the measured extent of a defect.
 
-## Conventional approaches and limitations
-A landmark near the scan boundary may be only partly visible. Treating its position as equally reliable as a complete feature can bias the entire transformation.
+## Choosing landmarks
+Mounting holes visible at one inspection depth provide common reference points. Their centers are localized and checked before they are used to estimate the transformation. A partially visible hole needs special handling.
 
-## Proposed approach
-This preview considers local template matching, geometric consistency between landmarks and checks on the residual error before defect evaluation.
+## Applying the alignment across depths
+The scan depths share the geometry of a single acquisition pass. After accounting for channel offsets, the system applies the same geometric correction to each depth and uses the inspection regions defined on that depth's template.

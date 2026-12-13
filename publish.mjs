@@ -8,10 +8,12 @@ if (!process.argv.includes("--built")) {
 }
 const files = readdirSync("src/dist")
 const map = readFileSync("src/dist/sitemap.xml","utf8")
+const redirects = new Set(JSON.parse(readFileSync("src/dist/redirects.json","utf8")))
 for (const file of files) {
-  if(file.endsWith(".html") && !map.includes("/"+file+"</loc>")) continue
+  if(file==="redirects.json") continue
+  if(file.endsWith(".html") && !redirects.has(file) && !map.includes("/"+file+"</loc>")) continue
   cpSync("src/dist/"+file,file,{recursive:true})
 }
 for(const file of readdirSync(".")){
-  if(/^(topic|series|project|article)-[a-z0-9-]+\.html$/.test(file) && !map.includes("/"+file+"</loc>") && existsSync(file) && readFileSync(file,"utf8").includes('class="logo" aria-label="Aleksei Kaliuzhnyi home"')) rmSync(file)
+  if(/^(topic|series|project|article)-[a-z0-9-]+\.html$/.test(file) && !redirects.has(file) && !map.includes("/"+file+"</loc>") && existsSync(file) && readFileSync(file,"utf8").includes('class="logo" aria-label="Aleksei Kaliuzhnyi home"')) rmSync(file)
 }
