@@ -403,10 +403,15 @@
         ],
         "visibility": "public",
         "featured": true,
-        "publication": "In Preparation",
-        "research": "Research in Progress",
-        "abstract": "A small shift can place a measurement region over a neighboring channel. This preview explains how mounting holes on one scan depth help position inspection regions across multiple depths.",
-        "technologies": "Registration · Geometry"
+        "publication": "Published",
+        "research": "Implemented",
+        "abstract": "A shift of just 2 pixels can move an inspection region by a quarter of a fin width. I use the mounting holes visible at one depth to align all five ultrasonic images of a radiator with their inspection templates.",
+        "technologies": "Ultrasonic imaging, landmark registration, thin-plate splines",
+        "date": "2026-12-18",
+        "publisher": "Engineering article",
+        "subtitle": "Maintaining Consistent ROI Placement Across Multiple Inspection Depths",
+        "format": "technical",
+        "cover": "assets/boyd/depths.png"
       },
       {
         "id": "boyd-6",
