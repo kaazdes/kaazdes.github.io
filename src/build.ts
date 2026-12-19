@@ -3,7 +3,9 @@ import fs from 'node:fs'
 import {icon} from './icons.ts'
 import './cv.ts'
 const read=(f:string)=>fs.readFileSync(f,'utf8')
-const write=(f:string,s:string)=>fs.writeFileSync('dist/'+f,s)
+const searchPolicy='<meta name="robots" content="noindex, noimageindex">'
+const write=(f:string,s:string)=>fs.writeFileSync('dist/'+f,f.endsWith('.html')?s.replace('<head>','<head>'+searchPolicy):s)
+write('robots.txt','User-agent: Googlebot-Image\nDisallow: /\n\nUser-agent: *\nAllow: /\n')
 const projects=JSON.parse(read('content/projects.json')).filter(p=>p.visibility!=='private')
 const topics:string[]=JSON.parse(read('content/topics.json'))
 const all=projects.flatMap(p=>p.works.filter(w=>w.visibility==='public').sort((a,b)=>a.order-b.order).map(w=>({...w,p})))
