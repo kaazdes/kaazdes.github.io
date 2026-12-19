@@ -326,8 +326,8 @@
     ]
   },
   {
-    "id": "boyd",
-    "title": "Industrial Ultrasonic Inspection / BOYD",
+    "id": "ultrasonic-inspection",
+    "title": "Industrial Ultrasonic Inspection",
     "series": "Building a Reliable Industrial Ultrasonic Inspection System",
     "description": "An inspection system must align overlapping scans, preserve small defects and turn local measurements into a repeatable assessment of each part.",
     "skills": "Ultrasonic imaging · Registration · Python · C#",
@@ -340,7 +340,7 @@
     ],
     "works": [
       {
-        "id": "boyd-1",
+        "id": "ultrasonic-inspection-1",
         "slug": "why-industrial-ultrasonic-inspection-is-more-difficult-than-it-looks",
         "title": "Building an Industrial Ultrasonic Inspection System: From Laboratory Prototype to Production",
         "order": 1,
@@ -360,7 +360,7 @@
         ]
       },
       {
-        "id": "boyd-3",
+        "id": "ultrasonic-inspection-3",
         "slug": "from-keypoint-matching-to-geometry-constrained-scan-stitching",
         "title": "Geometry-Constrained Stitching of Industrial Ultrasonic Scans",
         "order": 2,
@@ -376,7 +376,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-4",
+        "id": "ultrasonic-inspection-4",
         "slug": "preserving-defect-information-during-image-stitching",
         "title": "Preserving Defect Information During Ultrasonic Image Stitching",
         "order": 3,
@@ -391,7 +391,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-5",
+        "id": "ultrasonic-inspection-5",
         "slug": "aligning-industrial-ultrasonic-scans-to-geometric-templates",
         "title": "Aligning Industrial Ultrasonic Scans to an Inspection Template",
         "order": 4,
@@ -411,10 +411,10 @@
         "publisher": "Engineering article",
         "subtitle": "Maintaining Consistent ROI Placement Across Multiple Inspection Depths",
         "format": "technical",
-        "cover": "assets/boyd/depths.png"
+        "cover": "assets/ultrasonic-inspection/depths.png"
       },
       {
-        "id": "boyd-6",
+        "id": "ultrasonic-inspection-6",
         "slug": "subpixel-feature-localization-in-low-quality-industrial-images",
         "title": "Subpixel Localization and Validation of Geometric Landmarks in Ultrasonic Images",
         "order": 5,
@@ -432,7 +432,7 @@
         "abstract": "How can a partially visible mounting hole serve as a landmark? This article will cover SSD patch matching, radial intensity profiles, fixed-radius circle fitting and Hole Integrity checks for deciding whether to use the estimated center."
       },
       {
-        "id": "boyd-7",
+        "id": "ultrasonic-inspection-7",
         "slug": "from-rigid-transformations-to-thin-plate-spline-registration",
         "title": "Adaptive Image Registration with an Incomplete Set of Geometric Landmarks",
         "order": 6,
@@ -453,7 +453,7 @@
         ]
       },
       {
-        "id": "boyd-9",
+        "id": "ultrasonic-inspection-9",
         "slug": "detecting-invalid-scans-before-defect-evaluation",
         "title": "Detecting Invalid Scans Before Defect Evaluation",
         "order": 7,
@@ -469,7 +469,7 @@
         "abstract": "Even a well-aligned scan can lack useful signal in an inspection region. This article will examine how to identify incomplete coverage and signal loss before measuring defects."
       },
       {
-        "id": "boyd-10",
+        "id": "ultrasonic-inspection-10",
         "slug": "detecting-defects-in-repetitive-industrial-structures",
         "title": "Detecting Defects in Repetitive Industrial Structures",
         "order": 8,
@@ -484,7 +484,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-11",
+        "id": "ultrasonic-inspection-11",
         "slug": "quantifying-clogging-and-brazing-voids-in-wavyfin-structures",
         "title": "Quantifying Clogging and Brazing Voids in WavyFin Structures",
         "order": 9,
@@ -504,7 +504,7 @@
         ]
       },
       {
-        "id": "boyd-13",
+        "id": "ultrasonic-inspection-13",
         "slug": "multi-depth-ultrasonic-inspection-and-defect-characterization",
         "title": "Multi-Depth Ultrasonic Inspection and Defect Characterization",
         "order": 10,
@@ -519,7 +519,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-14",
+        "id": "ultrasonic-inspection-14",
         "slug": "geometric-reasoning-for-leakage-and-sealing-defect-detection",
         "title": "Geometric Reasoning for Leakage and Sealing Defect Detection",
         "order": 11,
@@ -534,7 +534,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-15",
+        "id": "ultrasonic-inspection-15",
         "slug": "from-pixel-measurements-to-physical-quality-criteria",
         "title": "From Pixel Measurements to Physical Quality Criteria",
         "order": 12,
@@ -549,7 +549,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-16",
+        "id": "ultrasonic-inspection-16",
         "slug": "building-reliable-ok-nok-decisions-from-multiple-defect-measurements",
         "title": "Building Reliable OK/NOK Decisions from Multiple Defect Measurements",
         "order": 13,
@@ -564,7 +564,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-17",
+        "id": "ultrasonic-inspection-17",
         "slug": "when-classical-computer-vision-reaches-its-limits",
         "title": "When Classical Computer Vision Reaches Its Limits",
         "order": 14,
@@ -579,7 +579,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-18",
+        "id": "ultrasonic-inspection-18",
         "slug": "generating-synthetic-wavyfin-structures-for-industrial-ai",
         "title": "Synthetic Modeling of Industrial Structures and Defects",
         "order": 15,
@@ -598,7 +598,7 @@
         ]
       },
       {
-        "id": "boyd-20",
+        "id": "ultrasonic-inspection-20",
         "slug": "training-lightweight-cnns-for-industrial-defect-segmentation",
         "title": "Training Lightweight CNNs for Industrial Defect Segmentation",
         "order": 16,
@@ -614,7 +614,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-21",
+        "id": "ultrasonic-inspection-21",
         "slug": "can-synthetic-industrial-data-replace-expensive-annotations",
         "title": "Can Synthetic Industrial Data Replace Expensive Annotations?",
         "order": 17,
@@ -629,7 +629,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-22",
+        "id": "ultrasonic-inspection-22",
         "slug": "deploying-industrial-ai-without-a-gpu",
         "title": "Deploying Industrial AI Without a GPU",
         "order": 18,
@@ -644,7 +644,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-23",
+        "id": "ultrasonic-inspection-23",
         "slug": "from-neural-network-predictions-to-engineering-quality-decisions",
         "title": "From Neural Network Predictions to Engineering Quality Decisions",
         "order": 19,
@@ -660,7 +660,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-24",
+        "id": "ultrasonic-inspection-24",
         "slug": "integrating-python-computer-vision-into-industrial-c-systems",
         "title": "Integrating Python Computer Vision into Industrial C# Systems",
         "order": 20,
@@ -675,7 +675,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-25",
+        "id": "ultrasonic-inspection-25",
         "slug": "engineering-diagnostics-and-traceability-for-automated-inspection",
         "title": "Engineering Diagnostics and Traceability for Automated Inspection",
         "order": 21,
@@ -690,7 +690,7 @@
         "research": "Planned"
       },
       {
-        "id": "boyd-26",
+        "id": "ultrasonic-inspection-26",
         "slug": "from-research-code-to-maintainable-industrial-inspection-software",
         "title": "From Research Code to Maintainable Industrial Inspection Software",
         "order": 22,
