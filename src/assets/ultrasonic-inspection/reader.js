@@ -5,5 +5,5 @@ function showShift(){
  document.getElementById('offset').value=x+' px'
  document.getElementById('overlap').textContent=(Math.abs(x)*12.5)+'% of the ROI width lies outside the fin.'
 }
-slider.addEventListener('input',showShift)
-showShift()
+if(slider){slider.addEventListener('input',showShift)
+showShift()}

@@ -5,9 +5,18 @@ export function technicalArticle(text:string, all:any[], esc:(s:string)=>string,
  const nav='<details class="contents"><summary>In this article</summary>'+headings.map(t=>'<a href="#'+key(t)+'">'+esc(t)+'</a>').join('')+'</details>'
  return nav+blocks.map(b=>{
  const [line,...rest]=b.split(/\r?\n/)
+ if(line.startsWith('@@'))return '<div class="mathblock">'+line.slice(2)+'</div>'
+ if(line.startsWith('#### '))return '<h4>'+esc(line.slice(5))+'</h4>'
+ if(line.includes('<math '))return '<p>'+line+'</p>'
+ if(line.startsWith('### '))return '<h3>'+esc(line.slice(4))+'</h3>'
+ if(line.startsWith('='))return '<div class="equations">'+[line.slice(1),...rest].map(t=>'<div>'+esc(t)+'</div>').join('')+'</div>'
+ if(line.startsWith(':')&&rest[0]?.startsWith('|')){
+ const row=(s:string,k:string)=>'<tr>'+s.slice(1,-1).split('|').map(v=>'<'+k+'>'+esc(v.trim())+'</'+k+'>').join('')+'</tr>'
+ return '<div class="results" tabindex="0"><table><caption>'+esc(line.slice(1))+'</caption><thead>'+row(rest[0],'th')+'</thead><tbody>'+rest.slice(2).map(s=>row(s,'td')).join('')+'</tbody></table></div>'
+ }
  if(line.startsWith('## '))return '<h2 id="'+key(line.slice(3))+'">'+esc(line.slice(3))+'</h2><p>'+esc(rest.join(' '))+'</p>'
  const fig=line.match(/^!\[(.+)\]\((assets\/[\w./-]+)\)$/)
- if(fig)return '<figure><a href="'+fig[2]+'" title="Open full-size diagram"><img loading="lazy" src="'+fig[2]+'" alt="'+esc(fig[1])+'"></a><figcaption>'+esc(rest.join(' '))+'</figcaption></figure>'
+ if(fig)return '<figure><a href="'+fig[2]+'" title="Open full-size figure"><img loading="lazy" src="'+fig[2]+'" alt="'+esc(fig[1])+'"></a><figcaption>'+esc(rest.join(' '))+'</figcaption></figure>'
  if(line==='[roi-demo]')return `<figure class="roi"><figcaption>How far does a 2-pixel shift move the ROI?</figcaption>
  <div class="strip" aria-hidden="true"><div class="fin">Fin</div><div class="box"></div></div>
  <label for="shift">Lateral shift <output id="offset">2 px</output></label>
@@ -22,7 +31,7 @@ export function technicalArticle(text:string, all:any[], esc:(s:string)=>string,
  if(line.startsWith('[related:')){
  const w=all.find(w=>w.id===line.slice(9,-1))
  if(!w)throw Error('Missing related article '+line)
- return '<aside><h3><a href="article-'+w.slug+'.html">'+esc(w.title)+'</a></h3><em>'+esc(rest[0])+'</em> '+badge(w)+'<p>'+esc(rest.slice(1).join(' '))+'</p></aside>'
+ return '<aside><h3><a href="article-'+w.slug+'.html">'+esc(w.title)+'</a></h3><em>'+esc(rest[0])+'</em> '+badge(w)+rest.slice(1).map(t=>'<p>'+esc(t)+'</p>').join('')+'</aside>'
  }
  return '<p>'+esc(b)+'</p>'
  }).join('')

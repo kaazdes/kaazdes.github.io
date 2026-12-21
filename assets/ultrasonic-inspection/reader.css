@@ -26,3 +26,23 @@ article aside a:hover,.contents a:hover{text-decoration:underline}
 .roi input{width:100%;padding:0;margin:12px 0;accent-color:var(--blue)}
 .roi small{display:block;margin-top:8px}
 @media(max-width:540px){article td,article th{padding:10px 4px;font-size:.86rem}article .badge{white-space:normal}article .meta{gap:8px}}
+
+.paper-intro{display:grid;grid-template-columns: minmax(0,1fr) 32%;align-items:center;gap:4%;margin:24px auto}
+.paper-intro h1{font-size:clamp(2rem,3.55vw,3rem);line-height:1.09;letter-spacing:-.036em;margin:0;text-wrap:balance}
+.paper-intro p{line-height:1.4;margin-bottom:0}
+.paper-intro img{width:100%;height:auto}
+@media(min-width:1050px){.paper-intro{width:min(1020px,90vw);position:relative;left:50%;transform:translateX(-50%)}}
+@media(max-width:740px){.paper-intro{display:block}.paper-intro img{max-width:290px;margin:22px auto}.paper-intro h1{font-size:clamp(1.7rem,7vw,2.4rem)}}
+.equations,.results{overflow:auto;margin:22px 0}
+.equations{font:1.2rem/1.8 'Cambria Math',Georgia,serif;padding:14px 20px;background:var(--pale);border-left:3px solid var(--blue);white-space:nowrap}
+.results td,.results th{padding:10px 8px;min-width:94px}
+.results caption{caption-side:top}
+article figure img{margin:auto;max-height:740px;object-fit:contain}
+article h3{margin-top:32px}
+
+.mathblock{margin:1.2rem 0;overflow-x:auto;padding:.45rem 0}
+math{font-family:"Cambria Math",math;font-size:1.08em}
+.mathblock math{width:max-content;margin:.65rem auto;font-size:1.24rem;line-height:normal;letter-spacing:normal}
+article h4{font-size:1.08rem;margin:1.65rem 0 .4rem}
+.results th{border-top:2px solid var(--ink)}
+.results table{border-bottom:1px solid var(--ink)}

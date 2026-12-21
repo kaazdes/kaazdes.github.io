@@ -411,7 +411,8 @@
         "publisher": "Engineering article",
         "subtitle": "Maintaining Consistent ROI Placement Across Multiple Inspection Depths",
         "format": "technical",
-        "cover": "assets/ultrasonic-inspection/depths.png"
+        "cover": "assets/ultrasonic-inspection/depths.png",
+        "hero": "assets/ultrasonic-inspection/fig01.png"
       },
       {
         "id": "ultrasonic-inspection-6",
@@ -426,10 +427,16 @@
           "Robust and Reliable Systems"
         ],
         "visibility": "public",
-        "featured": false,
-        "publication": "Coming Soon",
-        "research": "Planned",
-        "abstract": "How can a partially visible mounting hole serve as a landmark? This article will cover SSD patch matching, radial intensity profiles, fixed-radius circle fitting and Hole Integrity checks for deciding whether to use the estimated center."
+        "featured": true,
+        "publication": "Published",
+        "research": "Implemented",
+        "abstract": "I developed a two-stage procedure for localizing mounting hole centers in ultrasonic images. Four experimental examples illustrate the effects of partial boundary visibility, low local contrast and signal loss on the reliability of the resulting geometric landmarks.",
+        "format": "technical",
+        "publisher": "Engineering article",
+        "date": "2026-12-21",
+        "cover": "assets/localization/hero.webp",
+        "subtitle": "From Intensity-Based Search to Robust Circle Fitting Under Partial Visibility",
+        "technologies": "Subpixel localization, template matching, robust circle fitting"
       },
       {
         "id": "ultrasonic-inspection-7",
